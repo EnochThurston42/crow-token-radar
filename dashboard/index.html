@@ -3,12 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Launch Radar - protocols that record no token, ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<div class="shell">
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <div class="wordmark">
+        <span class="glyph">◎</span>
+        <span class="wordmark-name">LAUNCH&nbsp;RADAR</span>
+        <span class="wordmark-tag">pre-token protocols, ranked by implied launch value</span>
+      </div>
+      <p class="snapshot-line" id="snapshot-line">loading snapshot…</p>
+    </div>
+    <div class="masthead-right" id="stat-chips"></div>
+  </header>
+
+  <section class="model" id="model">
+    <div class="model-head">
+      <h2 class="model-title">The value model</h2>
+      <p class="model-note">
+        Implied value is <strong>this radar's own claim</strong> about what a launch token would be
+        worth if the protocol's record stayed as it is. It is not a forecast that a token will be
+        issued, and it is not a number make.fun publishes. Every factor is computed from the
+        sealed snapshot's own fields - no protocol is special-cased by name.
+      </p>
+    </div>
+    <div class="model-grid">
+      <div class="weights" id="weights"></div>
+      <div class="model-side">
+        <p class="model-rule" id="model-rule"></p>
+        <p class="model-caveat">
+          <span class="caveat-key">Watchlist = a signal, never a proof.</span>
+          The watchlist is DefiLlama's record of protocols to watch: large, recording no token, and
+          not a wrapped or staked product of one that already trades. A protocol on it
+          <em>records</em> no token; that is never proof that it has none. The watchlist is the
+          floor of the board, never its ceiling - most rows here are early protocols the house's
+          own rule has not caught yet.
+        </p>
+        <p class="model-caveat">
+          <span class="caveat-key">Pre-token only.</span>
+          Every row on this board records no token in DefiLlama's file (both the CoinGecko id and
+          the ticker are absent). Protocols whose token already trades are excluded, because
+          there is nothing left to launch.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <label class="field field-search">
+      <span class="field-label">Search</span>
+      <input id="q" type="search" placeholder="name, slug or category…" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="field">
+      <span class="field-label">Category</span>
+      <select id="category"><option value="">All categories</option></select>
+    </label>
+    <label class="field">
+      <span class="field-label">Chain</span>
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label class="field field-toggle">
+      <input id="watchlist" type="checkbox">
+      <span class="toggle-box"></span>
+      <span class="field-label">Watchlist only</span>
+      <span class="toggle-count" id="watchlist-count"></span>
+    </label>
+    <label class="field">
+      <span class="field-label">Sort</span>
+      <select id="sort">
+        <option value="implied_value_usd|desc">Implied value (high → low)</option>
+        <option value="implied_value_usd|asc">Implied value (low → high)</option>
+        <option value="tvl_usd|desc">TVL (high → low)</option>
+        <option value="change_7d|desc">7-day change (rising)</option>
+        <option value="change_7d|asc">7-day change (falling)</option>
+        <option value="days_live|desc">Tracked longest</option>
+        <option value="days_live|asc">Tracked newest</option>
+        <option value="name|asc">Name (A → Z)</option>
+      </select>
+    </label>
+    <button id="reset" class="reset" type="button">Reset</button>
+    <p class="toolbar-count" id="toolbar-count"></p>
+  </section>
+
+  <main class="workspace">
+    <div class="table-wrap">
+      <table class="board" id="board">
+        <thead>
+          <tr>
+            <th class="col-rank" data-sort="rank" scope="col">#</th>
+            <th class="col-name" data-sort="name" scope="col">Protocol</th>
+            <th class="col-cat" data-sort="category" scope="col">Category</th>
+            <th class="col-chains" scope="col">Chains</th>
+            <th class="col-num" data-sort="tvl_usd" scope="col">TVL</th>
+            <th class="col-num" data-sort="change_7d" scope="col">7d</th>
+            <th class="col-num" data-sort="implied_value_usd" scope="col">Implied value</th>
+            <th class="col-num" data-sort="days_live" scope="col">Tracked</th>
+            <th class="col-reason" scope="col">Why it sits here</th>
+            <th class="col-open" scope="col"><span class="sr-only">Open</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No protocol matches those filters. Reset to see the whole board.</p>
+    </div>
+
+    <aside class="detail" id="detail" aria-live="polite">
+      <div class="detail-empty" id="detail-empty">
+        <p class="detail-empty-title">Pick a protocol</p>
+        <p class="detail-empty-body">
+          Every row on the board opens here: the model's own factors for it, and the farm plan -
+          the actions, the chain, the testnet, the bridge, the cost, the time and what to keep back.
+        </p>
+      </div>
+      <div class="detail-body" id="detail-body" hidden></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Source: <span id="source-line"></span></span>
+    <span class="footer-sep">·</span>
+    <span>Implied value is this entry's own claim, not make.fun's.</span>
+    <span class="footer-sep">·</span>
+    <span>A protocol that records no token may still have one.</span>
+  </footer>
+
+</div>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
